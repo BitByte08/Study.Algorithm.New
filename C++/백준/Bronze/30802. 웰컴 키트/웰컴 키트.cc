@@ -6,6 +6,7 @@ using namespace std;
 int main(void) {
     int n; cin >> n;
     vector<int> v;
+
     for (int i = 0; i < 6; i++) {
         int x; cin >> x;
         v.push_back(x);
@@ -13,11 +14,13 @@ int main(void) {
 
     int t, p; cin >> t >> p;
 
-    int result = 0;
+    int res_t = 0;
     for (auto i : v) {
-        result += i/t + (bool)(i%t);
+        res_t += bool(i%t) + int(i/t);
     }
 
-    cout << result << '\n' << n / p << ' ' << n % p;
+    cout << res_t << '\n';
+    cout << n/p << ' ' << n%p;
+
     return 0;
 }
